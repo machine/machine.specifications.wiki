@@ -1,7 +1,7 @@
 Advanced Usage
 
  * [[Advanced Lifecycle Options]]
- * [[Behaves_like]]
+ * [[Behaviors]]
 
 Guidelines
 
