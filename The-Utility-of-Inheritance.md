@@ -1,0 +1,1 @@
+Let's talk about when and how to use base classes in MSpec.
