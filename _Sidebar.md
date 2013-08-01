@@ -1,4 +1,4 @@
-Advanced Usages
+Advanced Usage
 
  * [[Advanced Lifecycle Options]]
  * [[Behaves_like]]
