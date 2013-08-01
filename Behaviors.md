@@ -13,7 +13,7 @@ public class AVehicleThatHasBeenStarted
 }
 ```
 
-We test two implementations of the Subject, a motorcycle and a car, in the same context -- starting the engine. Notice that each subject is protected & static and must be named identically. The Behaves_like field must not be assigned to anything (finally, no `= () =>`!) and should be named after the behaviors in snake_case.
+We test two implementations of the Subject, a motorcycle and a car, in the same context -- starting the engine. Notice that each subject is protected & static and must be named identically. The Behaves_like field must not be assigned a value and should be named after the behaviors class, but in snake_case.
 
 ```csharp
 [Subject("Starting")]
