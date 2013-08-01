@@ -56,6 +56,15 @@ public class ResetTheClock : ICleanupAfterEveryContextInAssembly
 ```
 
 # SetupForEachSpecification
-There is no longer a difference between `Establish context` and `Establish context_once`, the context is always established only once. The idea is that observations are observations, they should not mutate state so there is no reason to execute the context more than once. Same for cleanup. If you *really* want to do execute the context for each specification, first try to change your mind, then if you still want it, use `[SetupForEachSpecification]` on your context class.
+In the past, there was a difference between `Establish context` and `Establish context_once`. You can guess how they affected the context lifecycle. Now, the context is *always established once*. Observations are observations. They should not mutate state. So, there is no reason to execute the context more than once.
+
+If you really want to execute the context for each specification... first try to change your mind. Then, if you still want it, use `[SetupForEachSpecification]` on your class.
+
+```csharp
+[SetupForEachSpecification]
+[Subject("Ignoring Good Advice")]
+public class When_not_listening_to_the_guideance { ... } 
+```
+
 
  [1]: http://codebetter.com/aaronjensen/2009/11/18/mspec-v0-3/
