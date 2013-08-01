@@ -7,6 +7,26 @@ The following lifecycle options should be used sparingly and with great purpose 
 # IAssemblyContext
 You can implement an `IAssemblyContext` in your spec assembly to set things up before or clean things up after all of your specs in that assembly have run.
 
+```csharp
+public class CultureSensitiveTests : IAssemblyContext
+{
+    private static readonly CultureInfo Original = Thread.CurrentThread.CurrentCulture;
+    private static readonly CultureInfo Deutsch = new CultureInfo("de-DE");
+
+    public void OnAssemblyStart()
+    {
+        Thread.CurrentThread.CurrentCulture = Deutsch;
+        Thread.CurrentThread.CurrentUICulture = Deutsch;
+    }
+
+    public void OnAssemblyComplete()
+    {
+        Thread.CurrentThread.CurrentCulture = Original;
+        Thread.CurrentThread.CurrentUICulture = Original;
+    }
+}
+```
+
 # ICleanupAfterEveryContextInAssembly
 You can implement an `ICleanupAfterEveryContextInAssembly` to perform cleanup after every context. Think cleaning up static state, resetting your Clock/DateTime replacement, for example.
 
