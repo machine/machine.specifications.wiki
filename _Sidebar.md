@@ -2,7 +2,7 @@ Advanced Usage
 
  * [[Advanced Lifecycle Options]]
  * [[Behaviors]]
- * [[Row Tests]
+ * [[Row Tests]]
 
 Guidelines
 
