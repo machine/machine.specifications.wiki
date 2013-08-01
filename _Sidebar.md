@@ -1,10 +1,10 @@
-Advanced Usage
+**Advanced Usage**
 
  * [[Advanced Lifecycle Options]]
  * [[Behaviors]]
  * [[Row Tests]]
 
-Guidelines
+**Guidelines**
 
  * [[The Utility of Inheritance]]
  * [[Intention Revealing Contexts]]
