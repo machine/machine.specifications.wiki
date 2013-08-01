@@ -1,5 +1,9 @@
 The following lifecycle options should be used sparingly and with great purpose and deliberation. There hasn't been much said on these topics, so I'll use examples from my own tests/systems where possible.
 
+ * [IAssemblyContext](#IAssemblyContext)
+ * [ICleanupAfterEveryContextInAssembly](#ICleanupAfterEveryContextInAssembly)
+ * [SetupForEachSpecification](#SetupForEachSpecification)
+
 # IAssemblyContext
 You can implement an `IAssemblyContext` in your spec assembly to set things up before or clean things up after all of your specs in that assembly have run.
 
