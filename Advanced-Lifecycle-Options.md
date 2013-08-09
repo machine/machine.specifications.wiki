@@ -63,7 +63,7 @@ If you really want to execute the context for each specification... first try to
 ```csharp
 [SetupForEachSpecification]
 [Subject("Ignoring Good Advice")]
-public class When_not_listening_to_the_guideance { ... } 
+public class When_not_listening_to_the_guidance { ... } 
 ```
 
 
