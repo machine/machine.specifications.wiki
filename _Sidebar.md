@@ -12,3 +12,7 @@
 **Contributing**
 
  * [[Debugging ReSharper]]
+
+**Releasing**
+ * [[Build infrastructure]]
+ * [[How to release]]
