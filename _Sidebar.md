@@ -12,6 +12,7 @@
 **Contributing**
 
  * [[Debugging ReSharper]]
+ * [[Installing Prerelease/unstable version over Resharper Gallery]]
 
 **Releasing**
  * [[Build infrastructure]]
