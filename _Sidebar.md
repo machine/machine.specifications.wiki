@@ -3,6 +3,7 @@
  * [[Advanced Lifecycle Options]]
  * [[Behaviors]]
  * [[Row Tests]]
+ * [[Test-Controller-Protocol]]
 
 **Guidelines**
 
