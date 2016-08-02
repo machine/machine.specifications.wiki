@@ -18,4 +18,4 @@
  * [[Installing Prerelease/unstable version over Resharper Gallery]]
 
 **Releasing**
- * [[Build and Release Management]
+ * [[Build and Release Management]]
