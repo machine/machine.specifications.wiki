@@ -18,5 +18,4 @@
  * [[Installing Prerelease/unstable version over Resharper Gallery]]
 
 **Releasing**
- * [[Build infrastructure]]
- * [[How to release]]
+ * [[Build and Release Management]
