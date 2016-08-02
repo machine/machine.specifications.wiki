@@ -21,9 +21,12 @@
        - [ReSharper](https://github.com/machine/machine.specifications.runner.resharper)
        - [Visual Studio IDE](https://github.com/machine-visualstudio/machine.vstestadapter)
        - [TestDriven.NET](https://github.com/machine/machine.specifications.runner.tdnet)
-    - CI systems
+    - CI systems and Console runners
+       - [dotnet test](https://github.com/machine/dotnet-test-mspec)
        - [Console](https://github.com/machine/machine.specifications.runner.console)
-       - AppVeyor supports MSpec out of the box
-       - TeamCity supports MSpec out of the box, but there is also a [parallel](https://github.com/ivanz/Machine.Specifications.TeamCityParallelRunner) that runs multiple assemblies in parallel
+       - [Visual Studio Team Services](https://github.com/machine-visualstudio/machine.vstestadapter)
+       - AppVeyor CI
+       - TeamCity
+       - TeamCity [parallel runner](https://github.com/ivanz/Machine.Specifications.TeamCityParallelRunner) that runs multiple assemblies in parallel
 
 
