@@ -1,36 +1,23 @@
-## Resources
+## Getting Started
 
-* [[Core Concepts]]
-* [[
+- [[Core Concepts]]
+- [[Behaviors]]
+- [[Advanced Lifecycle Options]]
 
-## Usage
-MSpec is called a "context/specification" test framework because of the "grammar" that is used in describing and coding the tests or "specs". That grammar reads roughly like this
+## Ecosystem:
 
-> When the system is in such a state, and a certain action occurs, it should do such-and-such or be in some end state.
+- [Machine.Specifications on NuGet](https://www.nuget.org/packages/Machine.Specifications)
+- [Machine.Specifications.Should on NuGet](https://www.nuget.org/packages/Machine.Specifications.Should) - assertions library
+- [Machine.Fakes](https://github.com/machine/machine.fakes) - fantastic faking framework that integrates deeply into MSpec
 
-You should be able to see the components of the traditional Arrange-Act-Assert model in there. To support readability and remove as much "noise" as possible, MSpec eschews the traditional attribute-on-method model of test construction. It instead uses custom .NET delegates that you assign anonymous methods and asks you to name them following a certain convention.
+## Test Runner Compatibility
 
-```csharp
-[Subject("Authentication")]
-public class When_authenticating_an_admin_user
-{
-    Establish context = () => {
-        Subject = new SecurityService();
-    };
+| Target                          | Compatible version   | Test Runners                                                     |
+|---------------------------------|---------------------|------------------------------------------------------------------|
+| .NET Core                       |  >= 0.11            | dotnet test (dotnet-test-mspec)                                  |
+| .NET Framework 3.5 - 4.6.x      |  any                | [ReSharper](https://github.com/machine/machine.specifications.runner.resharper) <br/> [TeamCity](https://github.com/machine/machine.specifications.runner.console) <br/> [TeamCity parallelized](https://github.com/ivanz/Machine.Specifications.TeamCityParallelRunner) <br/> [Visual Studio IDE](https://github.com/machine-visualstudio/machine.vstestadapter) <br/> [Visual Studio Team Services](https://github.com/machine-visualstudio/machine.vstestadapter) <br/> [TestDriven.NET](https://github.com/machine/machine.specifications.runner.tdnet) <br/> [AppVeyor](https://github.com/machine/machine.specifications.runner.console) <br/> [Console](https://github.com/machine/machine.specifications.runner.console)                                                          |
+| .Net Standard 1.3+  |  >= 0.11            | (not applicable)                                                              |
+| UWP                 |  >= 0.11            |                                                                               |
+| .NET 2.0            |  <= 0.9.x           |  [Console](https://github.com/machine/machine.specifications.runner.console)  |
 
-    Because of = () => { 
-        Token = Subject.Authenticate("username", "password");
-    };
 
-    It should_indicate_the_users_role = () => {
-        Token.Role.ShouldEqual(Roles.Admin);
-    };
-
-    It should_have_a_unique_session_id = () => {
-        Token.SessionId.ShouldNotBeNull();
-    };
-
-    static SecurityService Subject;
-    static UserToken Token;
-}
-```
