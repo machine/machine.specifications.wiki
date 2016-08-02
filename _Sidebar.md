@@ -3,12 +3,15 @@
  * [[Advanced Lifecycle Options]]
  * [[Behaviors]]
  * [[Row Tests]]
- * [[Test-Controller-Protocol]]
 
 **Guidelines**
 
  * [[The Utility of Inheritance]]
  * [[Intention Revealing Contexts]]
+
+**Integrating**
+
+ * [[Test-Controller-Protocol]]
 
 **Contributing**
 
