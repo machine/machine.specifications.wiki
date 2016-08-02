@@ -53,6 +53,7 @@ public stativoid RunAssemblySample(Assembly testAssembly)
         .GetMethod("RunAssemblies")
         .Invoke(controller, new object[] { testAssembly });
 }
+```
 
 ## Versioning
 
