@@ -10,7 +10,7 @@
 
 **Integrating**
 
- * [[Test-Controller-Protocol]]
+ * [[Test Controller Protocol]]
 
 **Contributing**
 
