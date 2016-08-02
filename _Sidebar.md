@@ -1,5 +1,5 @@
-**Advanced Usage**
-
+**Basic Usage**
+ * [[Core Concepts]]
  * [[Advanced Lifecycle Options]]
  * [[Behaviors]]
 
