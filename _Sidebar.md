@@ -1,5 +1,4 @@
 **Basic Usage**
- * [[Getting Started]]
  * [[Core Concepts]]
  * [[Advanced Lifecycle Options]]
  * [[Behaviors]]
