@@ -18,7 +18,7 @@
     - Visual Studio IDE plugins
        - [CodeRush](https://www.devexpress.com/Products/CodeRush/)
        - [CodeRush for Roslyn](https://www.devexpress.com/Products/CodeRush/coderush-for-roslyn.xml) 
-       - [ReSharper](https://github.com/machine/machine.specifications.runner.resharper)
+       - [[ReSharper]]
        - [Visual Studio IDE](https://github.com/machine-visualstudio/machine.vstestadapter)
        - [TestDriven.NET](https://github.com/machine/machine.specifications.runner.tdnet)
     - CI systems and Console runners
