@@ -8,10 +8,10 @@
  * [[The Utility of Inheritance]]
  * [[Intention Revealing Contexts]]
 
-**Runners**
+**Test Runners**
 
  * [[Test Controller Protocol]]
- * [[ReSharper Goodies]]
+ * [[ReSharper]]
 
 **Contributing**
 
