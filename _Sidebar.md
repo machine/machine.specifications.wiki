@@ -3,20 +3,19 @@
  * [[Advanced Lifecycle Options]]
  * [[Behaviors]]
 
+**Test Runners**
+
+ * .NET Core (.NET CLI)
+ * [[ReSharper]]
+ * [[Test Controller Protocol]]
+
 **Guidelines**
 
  * [[The Utility of Inheritance]]
  * [[Intention Revealing Contexts]]
 
-**Test Runners**
-
- * [[Test Controller Protocol]]
- * [[ReSharper]]
-
 **Contributing**
 
  * [[Debugging ReSharper]]
  * [[Installing Prerelease/unstable version over Resharper Gallery]]
-
-**Releasing**
  * [[Build and Release Management]]
