@@ -10,7 +10,7 @@
 - [Machine.Specifications.Should on NuGet](https://www.nuget.org/packages/Machine.Specifications.Should) - assertions library
 - [Machine.Fakes](https://github.com/machine/machine.fakes) - fantastic faking framework that integrates deeply into MSpec
 
-## Test Runner Compatibility
+## Test Runners
 
 - .NET Core
     - [dotnet test](https://github.com/machine/dotnet-test-mspec)
