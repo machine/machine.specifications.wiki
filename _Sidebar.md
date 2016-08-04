@@ -5,7 +5,7 @@
 
 **Test Runners**
 
- * .NET Core (.NET CLI)
+ * [[.NET Core (.NET CLI)]]
  * [[ReSharper]]
  * [[Test Controller Protocol]]
 
