@@ -19,6 +19,9 @@ void RunMembers(Assembly assembly, IEnumerable<MemberInfo> members)
 
 void RunTypes(Assembly assembly, IEnumerable<MemberInfo> members)
 
+// E.g.: "NamespaceName.TypeName.field_name" - supports fields that come from behaviors
+void RunSpecs(Assembly assembly, IEnumerable<string> specifications)
+
 void StartRun()
 
 void EndRun()
