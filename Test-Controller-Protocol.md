@@ -6,7 +6,7 @@ The controller is a stable interface designed to be consumed through reflection 
 
 **Controller (class) in namespace Machine.Specifications.Controller**
 
-```
+```csharp
 Controller(Action<string> listenCallback)
 
 string DiscoverSpecs(Assembly assembly)
