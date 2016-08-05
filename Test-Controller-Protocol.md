@@ -19,9 +19,6 @@ void RunMembers(Assembly assembly, IEnumerable<MemberInfo> members)
 
 void RunTypes(Assembly assembly, IEnumerable<MemberInfo> members)
 
-
-// See documentation below about those two:
-//
 void StartRun()
 
 void EndRun()
@@ -57,7 +54,7 @@ public stativoid RunAssemblySample(Assembly testAssembly)
 
 ## Versioning
 
-The protocol will be versioned in "X.Y" format, where similary to SemVer "X" means breaking change and "Y" means backwards compatible features/updates.
+The protocol will be versioned in "X.Y" format, where similary to SemVer "X" means breaking change and "Y" means backwards compatible features/updates. 
 
 ## Test Discovery
 
@@ -87,10 +84,9 @@ Call via reflection `string Controller.DiscoverSpecs(Assembly assembly)`, which 
 
 ## Test Execution
 
-
 ### Explicit start and end of the run
 
-If for some reason you want to have explicit control over when `onrunstart` and `onrunend` are triggered (e.g. you want to do multiple `RunMember` calls one after the other) - surround your `Run*` methods with `Controller.StartRun()` and `Controller.EndRun()`.
+If you want to trigger `onrunstart` and `onrunend` events (e.g. you want to do multiple `RunMember` calls one after the other) - surround your `Run*` methods with `Controller.StartRun()` and `Controller.EndRun()`.
 
 ### Events
 
