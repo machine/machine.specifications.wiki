@@ -9,4 +9,4 @@ This will trigger a build in AppVeyorCI and automatic push to NuGet and the crea
 
 Most of the Machine.Specifications ecosystem is using AppVeyor CI.
 
-Some of the older stuff is hosted on bbv Software Services AG TeamCity infrastructureTeamCity infrastructure. They kindly sponsored access to their public CI servers. We profit there from more recent TeamCity versions and faster build agents.
+Some things are still hosted on [bbv Software Services AG TeamCity infrastructure](https://teamcity.bbv.ch/project.html?projectId=MachineSpecifications). They kindly sponsored access to their public CI servers. We profit there from more recent TeamCity versions and faster build agents.
