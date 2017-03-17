@@ -13,7 +13,8 @@
 ## Test Runners
 
 - .NET Core
-    - [dotnet test](https://github.com/machine/dotnet-test-mspec)
+    - [dotnet test](https://github.com/machine/machine.vstestadapter) (for the new .csproj)
+    - [dotnet test for project.json](https://github.com/machine/dotnet-test-mspec) (deprecated) - see [[.NET Core (.NET CLI)]] for migration info.
 - .NET Framework
     - Visual Studio IDE plugins
        - [CodeRush](https://www.devexpress.com/Products/CodeRush/)
