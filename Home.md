@@ -22,6 +22,7 @@
        - [[ReSharper]]
        - [Visual Studio IDE](https://github.com/machine-visualstudio/machine.vstestadapter)
        - [TestDriven.NET](https://github.com/machine/machine.specifications.runner.tdnet)
+       - [NCrunch](https://www.ncrunch.net/) Continuous test runner and code coverage plugin for Visual Studio
     - CI systems and Console runners
        - [dotnet test](https://github.com/machine/dotnet-test-mspec)
        - [Console](https://github.com/machine/machine.specifications.runner.console)
@@ -29,6 +30,5 @@
        - AppVeyor CI
        - TeamCity
        - TeamCity [parallel runner](https://github.com/ivanz/Machine.Specifications.TeamCityParallelRunner) that runs multiple assemblies in parallel
-       - [NCrunch](https://www.ncrunch.net/) Continuous test runner and code coverage plugin for Visual Studio
 
 
