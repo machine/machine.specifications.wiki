@@ -29,5 +29,6 @@
        - AppVeyor CI
        - TeamCity
        - TeamCity [parallel runner](https://github.com/ivanz/Machine.Specifications.TeamCityParallelRunner) that runs multiple assemblies in parallel
+       - [NCrunch](https://www.ncrunch.net/) Continuous test runner and code coverage plugin for Visual Studio
 
 
