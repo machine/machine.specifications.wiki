@@ -1,6 +1,6 @@
 The `Behaves_like<T>` delegate and `Behaviors` attribute pair are used to create specifications for a common context among many "subjects" or implementations.
 
-A class is marked with the Behaviors attribute and contains all of the common It statements. You see the subject, an `IVehicle`, is declared as a protected, static field. Base concrete types should work as well. You should name the class in regular PascalCase.
+A class is marked with the Behaviors attribute and contains all of the common It statements. You see the subject, an `IVehicle`, is declared as a protected, static field. Base concrete types should work as well. You should name the class in regular `PascalCase`.
 
 ```csharp
 [Behaviors]
