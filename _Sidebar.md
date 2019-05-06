@@ -5,7 +5,7 @@
 
 **Test Runners**
 
- * [[Command-line runner]]
+ * [[Command-line]]
  * [[ReSharper]]
  * [[Test Controller Protocol]]
 
