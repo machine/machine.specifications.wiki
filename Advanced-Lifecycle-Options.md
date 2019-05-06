@@ -1,4 +1,4 @@
-The following lifecycle options should be used sparingly and with great purpose and deliberation. There hasn't been [much said][1] on these topics, so I'll use examples from my own tests/systems where possible.
+The following lifecycle options should be used sparingly and with great purpose and deliberation.
 
  * [IAssemblyContext](#IAssemblyContext)
  * [ICleanupAfterEveryContextInAssembly](#ICleanupAfterEveryContextInAssembly)
@@ -40,7 +40,8 @@ public static class SystemClock
 That you modified for certain tests
 
 ```csharp
-Establish = () => SystemClock.Now = () => DateTime.Now.AddDays(-3);
+Establish = () =>
+    SystemClock.Now = () => DateTime.Now.AddDays(-3);
 ```
 
 You would want to reset the clock after every context, rather than remembering to write the paired `Cleanup` statement every time.
@@ -56,15 +57,12 @@ public class ResetTheClock : ICleanupAfterEveryContextInAssembly
 ```
 
 # SetupForEachSpecification
-In the past, there was a difference between `Establish context` and `Establish context_once`. You can guess how they affected the context lifecycle. Now, the context is *always established once*. Observations are observations. They should not mutate state. So, there is no reason to execute the context more than once.
+The context is *always established once*. Observations are observations. They should not mutate state. So, there is no reason to execute the context more than once.
 
-If you really want to execute the context for each specification... first try to change your mind. Then, if you still want it, use `[SetupForEachSpecification]` on your class.
+If you really want to execute the context for each specification, first try to change your mind... Then, if you still want it, use `[SetupForEachSpecification]` on your class.
 
 ```csharp
 [SetupForEachSpecification]
 [Subject("Ignoring Good Advice")]
-public class When_not_listening_to_the_guidance { ... } 
+class When_not_listening_to_the_guidance { ... } 
 ```
-
-
- [1]: http://codebetter.com/aaronjensen/2009/11/18/mspec-v0-3/
