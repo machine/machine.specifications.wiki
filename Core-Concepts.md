@@ -2,13 +2,11 @@ MSpec is called a "context/specification" test framework because of the "grammar
 
 > When the system is in such a state, and a certain action occurs, it should do such-and-such or be in some end state.
 
-You should be able to see the components of the traditional [Arrange-Act-Assert][9] model in there. To support readability and remove as much "noise" as possible, MSpec eschews the traditional attribute-on-method model of test construction. It instead uses custom .NET delegates that you assign anonymous methods and asks you to name them following a certain convention.
-
-Read on to construct a simple MSpec styled specification class.
+You should be able to see the components of the traditional [Arrange-Act-Assert](https://docs.microsoft.com/en-us/visualstudio/test/unit-test-basics#write-your-tests) model in there. To support readability and remove as much "noise" as possible, MSpec eschews the traditional attribute-on-method model of test construction. It instead uses custom .NET delegates that you assign anonymous methods and asks you to name them following a certain convention.
 
 ## Subject
 
-The `Subject` attribute is the first part of a spec class. It describes the "context", which can be the literal `Type` under test or a broader description. The subject is not required, but it is good practice to add it. Also, the attribute allows [ReSharper](#resharper-integration) to detect context classes such that [delegate members](#establish) will not be regarded as unused.
+The `Subject` attribute is the first part of a spec class. It describes the "context", which can be the literal `Type` under test or a broader description. The subject is not required, but it is good practice to add it. Also, the attribute allows [ReSharper](https://github.com/machine/machine.specifications/wiki/ReSharper) to detect context classes such that [delegate members](#establish) will not be regarded as unused.
 
 The class naming convention is to use `Sentence_snake_case` and to start with the word "When".
 
@@ -16,36 +14,36 @@ The class naming convention is to use `Sentence_snake_case` and to start with th
 [Subject("Authentication")]                           // a description
 [Subject(typeof(SecurityService))]                    // the type under test
 [Subject(typeof(SecurityService), "Authentication")]  // or a combo!
-public class When_authenticating_a_user { ... }       // remember: you can only use one Subject Attribute!
+class When_authenticating_a_user { ... }              // remember: you can only use one Subject Attribute!
 ```
 
 ## Tags
 
 The `Tags` attribute is used to organize your spec classes for inclusion or exclusion in test runs. You can identify tests that hit the database by tagging them "Slow" or tests for special reports by tagging them "AcceptanceTest".
 
-Tags can be used to [include or exclude certain contexts during a spec run](#command-line-reference).
+Tags can be used to [include or exclude certain contexts during a spec run](https://github.com/machine/machine.specifications/wiki/Command-line).
 
 ```csharp
 [Tags("RegressionTest")]  // this attribute supports any number of tags via a params string[] argument!
 [Subject(typeof(SecurityService), "Authentication")]
-public class When_authenticating_a_user { ... }
+class When_authenticating_a_user { ... }
 ```
 
 ## Establish
 
-The `Establish` delegate is the "Arrange" part of the spec class. The `Establish` will only run *once*, so your assertions should not mutate any state or you may be in trouble.
+The `Establish` delegate is the "Arrange" part of the spec class. The `Establish` will only run *once*, so your assertions should not mutate any state.
 
 ```csharp
 [Subject("Authentication")]
-public class When_authenticating_a_new_user
+class When_authenticating_a_new_user
 {
+    static SecurityService subject;
+
     Establish context = () =>
     {
         // ... any mocking, stubbing, or other setup ...
-        Subject = new SecurityService(foo, bar);
+        subject = new SecurityService(foo, bar);
     };
-
-    static SecurityService Subject;
 }
 ```
 
@@ -55,19 +53,15 @@ The pair to Establish is `Cleanup`, which is also called *once* after all of the
 
 ```csharp
 [Subject("Authentication")]
-public class When_authenticating_a_user
+class When_authenticating_a_user
 {
+    static SecurityService subject;
+
     Establish context = () =>
-    {
-        Subject = new SecurityService(foo, bar);
-    };
+        subject = new SecurityService(foo, bar);
 
     Cleanup after = () =>
-    {
-        Subject.Dispose();
-    };
-
-    static SecurityService Subject;
+        subject.Dispose();
 }
 ```
 
@@ -77,41 +71,42 @@ The `Because` delegate is the "Act" part of the spec class. It should be the sin
 
 ```csharp
 [Subject("Authentication")]
-public class When_authenticating_a_user
+class When_authenticating_a_user
 {
+    static SecurityService subject;
+
     Establish context = () =>
-    {
-        Subject = new SecurityService(foo, bar);
-    };
+        subject = new SecurityService(foo, bar);
 
-    Because of = () => Subject.Authenticate("username", "password");
-
-    static SecurityService Subject;
+    Because of = () =>
+        subject.Authenticate("username", "password");
 }
 ```
 
-If you have a multi-line `Because` statement, you probably need to identify which of those lines are actually setup and move them into the `Establish`. Or, your spec may be concerned with too many contexts and needs to be split or the subject-under-test needs to be refactored.
+If you have a multi-line `Because` statement, you probably need to identify which of those lines are actually setup and move them into the `Establish`. Alternatively your spec may be concerned with too many contexts and needs to be split, or the subject-under-test needs to be refactored.
 
 ## It
 
-The `It` delegate is the "Assert" part of the spec class. It may appear one or more times in your spec class. Each statement should contain a single assertion, so that the intent and failure reporting is crystal clear. Like `Because` statements, `It` statements are usually one-liners and may not have squiggly brackets.
+The `It` delegate is the "Assert" part of the spec class. It may appear one or more times in your spec class. Each statement should contain a single assertion, so that the intent and failure reporting is crystal clear. Like `Because` statements, `It` statements are usually one-liners and do not need to have squiggly brackets.
 
 ```csharp
 [Subject("Authentication")]
-public class When_authenticating_an_admin_user
+class When_authenticating_an_admin_user
 {
+    static SecurityService subject;
+    static UserToken user_token;
+
     Establish context = () =>
-    {
-        Subject = new SecurityService(foo, bar);
-    };
+        subject = new SecurityService(foo, bar);
 
-    Because of = () => Token = Subject.Authenticate("username", "password");
+    Because of = () =>
+        user_token = subject.Authenticate("username", "password");
 
-    It should_indicate_the_users_role = () => Token.Role.ShouldEqual(Roles.Admin);
-    It should_have_a_unique_session_id = () => Token.SessionId.ShouldNotBeNull();
+    It should_indicate_the_users_role = () =>
+        user_token.Role.ShouldEqual(Roles.Admin);
 
-    static SecurityService Subject;
-    static UserToken Token;
+    It should_have_a_unique_session_id = () =>
+        user_token.SessionId.ShouldNotBeNull();
 }
 ```
 
@@ -121,19 +116,20 @@ An `It` statement without an assignment will be reported by the test runner in t
 It should_list_your_authorized_actions;
 ```
 
-### Assertion Extension Methods
+### Assertion
 
-As you can see above, the `It` assertions make use of these (ShouldEqual, ShouldNotBeNull)  `Should` extension methods. They encourage readability and a good flow to your assertions when read aloud or on paper. You *should* use them wherever possible, just "dot" off of your object and browse the IntelliSense!
+As you can see above, the `It` assertions make use of (`ShouldEqual`, `ShouldNotBeNull`) `Should` extension methods. They encourage readability and a good flow to your assertions when read aloud or on paper. You *should* use them wherever possible, just "dot" off of your object and browse the IntelliSense!
 
 It's good practice to make your own `Should` assertion extension methods for complicated custom objects or domain concepts.
 
 ### Ignore
 
-Every test framework lets you ignore incomplete or failing (we hope not) specs, MSpec provides the `Ignore` attribute for just that. Just leave a note describing the reason that you ignored this spec.
+Every test framework lets you ignore incomplete or failing specs. MSpec provides the `Ignore` attribute for just that. Just leave a note describing the reason that you ignored this spec.
 
 ```csharp
 [Ignore("We are switching out the session ID factory for a better implementation")]
-It should_have_a_unique_session_id = () => Token.SessionId.ShouldNotBeNull();
+It should_have_a_unique_session_id = () =>
+    user_token.SessionId.ShouldNotBeNull();
 ```
 
 ## Catch
@@ -142,19 +138,21 @@ When testing that exceptions are thrown from the "action" you should use a `Catc
 
 ```csharp
 [Subject("Authentication")]
-public class When_authenticating_a_user_fails_due_to_bad_credentials
+class When_authenticating_a_user_fails_due_to_bad_credentials
 {
+    static SecurityService subject;
+    static Exception exception;
+
     Establish context = () =>
-    {
-        Subject = new SecurityService(foo, bar);
-    };
+        subject = new SecurityService(foo, bar);
 
-    Because of = () => Exception = Catch.Exception(() => Subject.Authenticate("username", "password"));
+    Because of = () =>
+        exception = Catch.Exception(() => subject.Authenticate("username", "password"));
 
-    It should_fail = () => Exception.ShouldBeOfExactType<AuthenticationFailedException>();
-    It should_have_a_specific_reason = () => Exception.Message.ShouldContain("credentials");
+    It should_fail = () =>
+        exception.ShouldBeOfExactType<AuthenticationFailedException>();
 
-    static SecurityService Subject;
-    static Exception Exception;
+    It should_have_a_specific_reason = () =>
+        exception.Message.ShouldContain("credentials");
 }
 ```
