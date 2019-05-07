@@ -6,7 +6,7 @@ You should be able to see the components of the traditional [Arrange-Act-Assert]
 
 ## Subject
 
-The `Subject` attribute is the first part of a spec class. It describes the "context", which can be the literal `Type` under test or a broader description. The subject is not required, but it is good practice to add it. Also, the attribute allows [ReSharper](https://github.com/machine/machine.specifications/wiki/ReSharper---Rider) to detect context classes such that [delegate members](#establish) will not be regarded as unused.
+The `Subject` attribute is the first part of a spec class. It describes the "context", which can be the literal `Type` under test or a broader description. The subject is not required, but it is good practice to add it. Also, the attribute allows [[ReSharper / Rider]] to detect context classes such that [delegate members](#establish) will not be regarded as unused.
 
 The class naming convention is to use `Sentence_snake_case` and to start with the word "When".
 
@@ -21,7 +21,7 @@ class When_authenticating_a_user { ... }              // remember: you can only 
 
 The `Tags` attribute is used to organize your spec classes for inclusion or exclusion in test runs. You can identify tests that hit the database by tagging them "Slow" or tests for special reports by tagging them "AcceptanceTest".
 
-Tags can be used to [include or exclude certain contexts during a spec run](https://github.com/machine/machine.specifications/wiki/Command-line).
+Tags can be used to [include or exclude certain contexts during a spec run, see [[Command-line]].
 
 ```csharp
 [Tags("RegressionTest")]  // this attribute supports any number of tags via a params string[] argument!
@@ -46,6 +46,8 @@ class When_authenticating_a_new_user
     };
 }
 ```
+
+Establish can be also used with inheritance and nested classes for even greater control, see [[Inheritance]].
 
 ## Cleanup
 
