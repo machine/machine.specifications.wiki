@@ -1,8 +1,9 @@
 ## Getting Started
 
 - [[Core Concepts]]
-- [[Behaviors]]
 - [[Advanced Lifecycle Options]]
+- [[Behaviors]]
+- [[Fakes]]
 
 ## Ecosystem
 
