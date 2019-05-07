@@ -1,13 +1,10 @@
-#### Choose one flavor of mocks to use
+### Choose one flavor of mocks to use
 - [Machine.Fakes.Moq](https://www.nuget.org/packages/Machine.Fakes.Moq)
 - [Machine.Fakes.NSubstitute](https://www.nuget.org/packages/Machine.Fakes.NSubstitute)
 - [Machine.Fakes.FakeItEasy](https://www.nuget.org/packages/Machine.Fakes.FakeItEasy)
 - [Machine.Fakes.RhinoMocks](https://www.nuget.org/packages/Machine.Fakes.RhinoMocks) - no support for .NET Core
 
-#### Getting started
-Inherit `WithFakes` or `WithSubject<TSubject>` to access the mocking framework.
-
-#### Specify a subject under test
+### Specify a subject under test
 ```c#
 class When_using_a_car : WithSubject<Car>
 {
@@ -16,7 +13,7 @@ class When_using_a_car : WithSubject<Car>
 }
 ```
 
-#### Mocking an interface
+### Mocking an interface
 ```c#
 class When_using_a_car : WithSubject<Car>
 {
@@ -35,7 +32,7 @@ class When_using_a_car : WithSubject<Car>
 }
 ```
 
-#### Throw an exception when a mocked method is called
+### Throw an exception when a mocked method is called
 ```c#
 Establish context = () =>
     The<IEngine>()
@@ -43,7 +40,7 @@ Establish context = () =>
         .Throw(new InvalidOperationException());
 ```
 
-#### Verify a method is called on a mock
+### Verify a method is called on a mock
 ```c#
 It should_turn_off_engine_once = () =>
     The<IEngine>()
@@ -51,14 +48,14 @@ It should_turn_off_engine_once = () =>
         .OnlyOnce();
 ```
 
-#### Verify a method is never called on a mock
+### Verify a method is never called on a mock
 ```c#
 It should_turn_off_engine_once = () =>
     The<IEngine>()
         .WasNotToldTo(x => x.TurnOff(Param.IsAny<MethodUsed>()));
 ```
 
-#### Configure an auto-mocked interface for a subject
+### Configure an auto-mocked interface for a subject
 ```c#
 public class Car
 {
@@ -74,7 +71,7 @@ class When_using_a_car : WithSubject<Car>
 }
 ```
 
-#### Intercept arguments passed to a mocked method
+### Intercept arguments passed to a mocked method
 Only works on `void` return methods.
 ```c#
 Establish context = () =>
@@ -87,7 +84,7 @@ Establish context = () =>
         });
 ```
 
-#### Mock 'out' and 'ref' parameters
+### Mock 'out' and 'ref' parameters
 Only works on `void` return methods.
 ```c#
 Establish context = () =>
