@@ -6,7 +6,7 @@
 **Test Runners**
 
  * [[Command-line]]
- * [[ReSharper]]
+ * [[ReSharper / Rider]]
  * [[Test Controller Protocol]]
 
 **Guidelines**
