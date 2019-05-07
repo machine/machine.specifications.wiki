@@ -1,10 +1,10 @@
 ## What is Machine.Fakes ?
 
-Machine.Fakes can best be described as an extended integration layer between Machine.Specifications and different mock/fake/substitute frameworks.
+`Machine.Fakes` can best be described as an extended integration layer between Machine.Specifications and different mock/fake/substitute frameworks.
 
-Machine.Fakes attempts to simplify the usage of such fake frameworks on top of MSpec by helping to reduce a lot of the typical mocking-related code in specifications.
+`Machine.Fakes` attempts to simplify the usage of such fake frameworks on top of MSpec by helping to reduce a lot of the typical mocking-related code in specifications.
 
-Machine.Fakes helps you to stay mostly independent of a concrete fake framework by providing a little wrapper API and a provider model for fake frameworks.
+`Machine.Fakes` helps you to stay mostly independent of a concrete fake framework by providing a little wrapper API and a provider model for fake frameworks.
 
 ## Getting Started
 
@@ -15,7 +15,7 @@ Currently there are 5 packages available on NuGet. These are the core framework 
 - [Machine.Fakes.Moq](https://www.nuget.org/packages/Machine.Fakes.Moq)
 - [Machine.Fakes.NSubstitute](https://www.nuget.org/packages/Machine.Fakes.NSubstitute)
 - [Machine.Fakes.FakeItEasy](https://www.nuget.org/packages/Machine.Fakes.FakeItEasy)
-- [Machine.Fakes.RhinoMocks](https://www.nuget.org/packages/Machine.Fakes.RhinoMocks) - no support for .NET Core
+- [Machine.Fakes.RhinoMocks](https://www.nuget.org/packages/Machine.Fakes.RhinoMocks) - not maintained, no support for .NET Core
 
 All necessary dependencies to MSpec and the mocking framework are taken care of for you.
 
@@ -120,7 +120,7 @@ class When_using_a_car : WithSubject<Car>
 }
 ```
 
-The generic type parameter tells Machine.Fakes what to create for the specification. Each interface or abstract base class dependency in the constructor of the type will be filled automatically by the configured fake framework via Dependency Injection.
+The generic type parameter tells Machine.Fakes what to create for the specification. Each interface or abstract base class dependency in the constructor of the type will be filled automatically by the configured fake framework via dependency injection.
 
 You can access the created instance through the `Subject` property. The actual subject is created on the first read access to this property. If you want to modify the subject when the context is established, go ahead, you can do so. You can even replace the subject by hand in case the automocking approach falls short:
 ```c#
@@ -132,6 +132,25 @@ class When_using_a_car : WithSubject<Car>
 ```
 
 Now that we are automatically creating the subject, we can manipulate the injected dependencies by using the `The<TFake>()` method which lets us access the fakes.
+
+For finer-grained control over the creation of the mocks, we can also configure individual interfaces:
+
+```c#
+class When_using_a_car : WithSubject<Car>
+{
+    Establish context = () =>
+    {
+        // Lazily create a custom mock
+        Configure(x => x.For<IEngine>().Use(() => new DummyEngine()));
+
+        // Use dependency injection
+        Configure(x => x.For<IHeadLights>().Use<DummyHeadLights>());
+
+        // Neater dependency injection
+        Configure<ITires, DummyTires>();
+    };
+}
+```
 
 ### Behavior Configurations
 
