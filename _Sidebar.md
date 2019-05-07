@@ -10,6 +10,10 @@
  * [[ReSharper / Rider]]
  * [[Test Controller Protocol]]
 
+**Guidelines**
+ * [[Inheritance]]
+ * [[Fakes Cheatsheet]]
+
 **Contributing**
 
  * [[Debugging ReSharper]]
