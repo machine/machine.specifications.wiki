@@ -8,7 +8,6 @@
 
  * [[Command-line]]
  * [[ReSharper / Rider]]
- * [[Test Controller Protocol]]
 
 **Guidelines**
  * [[Inheritance]]
