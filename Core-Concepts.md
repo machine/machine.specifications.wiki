@@ -6,7 +6,7 @@ You should be able to see the components of the traditional [Arrange-Act-Assert]
 
 ## Subject
 
-The `Subject` attribute is the first part of a spec class. It describes the "context", which can be the literal `Type` under test or a broader description. The subject is not required, but it is good practice to add it. Also, the attribute allows [ReSharper]https://github.com/machine/machine.specifications/wiki/ReSharper---Rider) to detect context classes such that [delegate members](#establish) will not be regarded as unused.
+The `Subject` attribute is the first part of a spec class. It describes the "context", which can be the literal `Type` under test or a broader description. The subject is not required, but it is good practice to add it. Also, the attribute allows [ReSharper](https://github.com/machine/machine.specifications/wiki/ReSharper---Rider) to detect context classes such that [delegate members](#establish) will not be regarded as unused.
 
 The class naming convention is to use `Sentence_snake_case` and to start with the word "When".
 
