@@ -2,6 +2,7 @@
  * [[Core Concepts]]
  * [[Advanced Lifecycle Options]]
  * [[Behaviors]]
+ * [[Fakes]]
 
 **Test Runners**
 
