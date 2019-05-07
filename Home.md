@@ -5,31 +5,46 @@
 - [[Behaviors]]
 - [[Fakes]]
 
-## Ecosystem
+## Installation
 
-- [Machine.Specifications on NuGet](https://www.nuget.org/packages/Machine.Specifications)
-- [Machine.Specifications.Should on NuGet](https://www.nuget.org/packages/Machine.Specifications.Should) - assertions library
-- [Machine.Fakes](https://github.com/machine/machine.fakes) - fantastic faking framework that integrates deeply into MSpec
+The following Nuget packages are required:
+
+- [Machine.Specifications](https://www.nuget.org/packages/Machine.Specifications)
+
+Install using the following command:
+
+```
+Install-Package Machine.Specifications
+```
+
+For .NET Core projects, the following are also required:
+
+- [Microsoft.NET.Test.SDK](https://www.nuget.org/packages/Microsoft.NET.Test.Sdk)
+- [Machine.Specifications.Runner.VisualStudio](https://www.nuget.org/packages/Machine.Specifications.Runner.VisualStudio)
+
+We also recommend using:
+
+| Package | Comments |
+|--|--|
+| [Machine.Specifications.Should](https://www.nuget.org/packages/Machine.Specifications.Should) | Fluent assertions for MSpec |
+| [Machine.Fakes](https://github.com/machine/machine.fakes) | Fantastic faking framework that integrates deeply into MSpec. <br>Comes with `Moq`, `NSubstitute`, `FakeItEasy` and `RhinoMocks` flavors. |
+| [Machine.Specifications.TeamCityParallelRunner](https://www.nuget.org/packages/Machine.Specifications.TeamCityParallelRunner) | Parallel runner for TeamCity |
+| [Machine.Specifications.Reporting](https://www.nuget.org/packages/Machine.Specifications.Reporting) | Reporting library for test results |
 
 ## Test Runners
 
 - .NET Core
-    - [dotnet test](https://github.com/machine/machine.vstestadapter)
-    - [dotnet test for old project.json](https://github.com/machine/dotnet-test-mspec) (deprecated) - see [[.NET Core (.NET CLI)]] for migration info.
+    - [dotnet test](https://www.nuget.org/packages/Machine.Specifications.Runner.VisualStudio)
 - .NET Framework
-    - Visual Studio IDE plugins
-       - [CodeRush](https://www.devexpress.com/Products/CodeRush/)
-       - [CodeRush for Roslyn](https://www.devexpress.com/Products/CodeRush/coderush-for-roslyn.xml) 
-       - [[ReSharper]]
-       - [Visual Studio IDE](https://github.com/machine-visualstudio/machine.vstestadapter)
-       - [TestDriven.NET](https://github.com/machine/machine.specifications.runner.tdnet)
-       - [NCrunch](https://www.ncrunch.net/) Continuous test runner and code coverage plugin for Visual Studio
+    - Visual Studio and plugins
+       - [CodeRush](https://www.devexpress.com/Products/CodeRush)
+       - [[ReSharper / Rider]]
+       - [Visual Studio IDE](https://www.nuget.org/packages/Machine.Specifications.Runner.VisualStudio)
+       - [TestDriven.NET](https://www.nuget.org/packages/Machine.Specifications.Runner.TDNet/)
+       - [NCrunch](https://www.ncrunch.net/)
     - CI systems and Console runners
-       - [dotnet test](https://github.com/machine/dotnet-test-mspec)
-       - [Console](https://github.com/machine/machine.specifications.runner.console)
-       - [Visual Studio Team Services](https://github.com/machine-visualstudio/machine.vstestadapter)
-       - AppVeyor CI
-       - TeamCity
-       - TeamCity [parallel runner](https://github.com/ivanz/Machine.Specifications.TeamCityParallelRunner) that runs multiple assemblies in parallel
+       - [dotnet test](https://www.nuget.org/packages/Machine.Specifications.Runner.VisualStudio)
+       - [Console](https://www.nuget.org/packages/Machine.Specifications.Runner.Console)
+       - [TeamCity parallel runner](https://www.nuget.org/packages/Machine.Specifications.TeamCityParallelRunner) 
 
 
