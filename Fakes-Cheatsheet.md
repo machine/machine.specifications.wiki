@@ -35,12 +35,27 @@ class When_using_a_car : WithSubject<Car>
 }
 ```
 
+#### Throw an exception when a mocked method is called
+```c#
+Establish context = () =>
+    The<IEngine>()
+        .WhenToldTo(x => x.TurnOff(Param.IsAny<MethodUsed>()))
+        .Throw(new InvalidOperationException());
+```
+
 #### Verify a method is called on a mock
 ```c#
-    It should_turn_off_engine_once = () =>
-        The<IEngine>()
-            .WasToldTo(x => x.TurnOff(Param.IsAny<MethodUsed>()))
-            .OnlyOnce();
+It should_turn_off_engine_once = () =>
+    The<IEngine>()
+        .WasToldTo(x => x.TurnOff(Param.IsAny<MethodUsed>()))
+        .OnlyOnce();
+```
+
+#### Verify a method is never called on a mock
+```c#
+It should_turn_off_engine_once = () =>
+    The<IEngine>()
+        .WasNotToldTo(x => x.TurnOff(Param.IsAny<MethodUsed>()));
 ```
 
 #### Configure an auto-mocked interface for a subject
