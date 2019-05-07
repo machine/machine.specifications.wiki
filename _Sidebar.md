@@ -9,11 +9,6 @@
  * [[ReSharper / Rider]]
  * [[Test Controller Protocol]]
 
-**Guidelines**
-
- * [[The Utility of Inheritance]]
- * [[Intention Revealing Contexts]]
-
 **Contributing**
 
  * [[Debugging ReSharper]]
