@@ -13,9 +13,3 @@
 **Guidelines**
  * [[Inheritance]]
  * [[Fakes Cheatsheet]]
-
-**Contributing**
-
- * [[Debugging ReSharper]]
- * [[Installing Prerelease/unstable version over Resharper Gallery]]
- * [[Build and Release Management]]
