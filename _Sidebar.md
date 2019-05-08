@@ -11,4 +11,4 @@
 
 **Guidelines**
  * [[Best Practices]]
- * [[Fakes Cheatsheet]]
+ * [[Usage Cheatsheet]]
