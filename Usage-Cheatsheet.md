@@ -1,5 +1,67 @@
 # Contents
-[Fakes](#Machine-Fakes)
+1. [Context/Specifications](#Context-Specifications)
+2. [Fakes](#Machine-Fakes)
+
+# Context/Specifications
+### Simple test
+```c#
+[Subject(typeof(Car))]
+class When_using_a_car
+{
+    static Car car;
+    static bool stopped;
+
+    Establish context = () =>
+        car = new Car();
+
+    Because of = () =>
+        stopped = car.StopCar();
+
+    It should_turn_off_engine = () =>
+        stopped.ShouldBeTrue();
+}
+```
+
+### Using nested contexts
+```c#
+[Subject(typeof(Car))]
+class When_a_rotary_engine_is_used
+{
+    static Car car;
+    static IEngine engine;
+    static bool stopped;
+
+    // 1. Executed first
+    Establish context = () =>
+        engine = new RotaryEngine();
+
+    class When_using_a_compact_car
+    {
+        // 2. Executed second
+        Establish context = () =>
+            car = new CompactCar(engine);
+
+        Because of = () =>
+            stopped = car.StopCar();
+
+        It should_turn_off_engine = () =>
+            stopped.ShouldBeTrue();
+    }
+
+    class When_using_a_sports_car
+    {
+        // 2. Executed second
+        Establish context = () =>
+            car = new SportsCar(engine);
+
+        Because of = () =>
+            stopped = car.StopCar();
+
+        It should_turn_off_engine = () =>
+            stopped.ShouldBeTrue();
+    }
+}
+```
 
 # Machine Fakes
 
