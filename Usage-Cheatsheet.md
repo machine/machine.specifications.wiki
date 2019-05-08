@@ -1,5 +1,5 @@
 # Contents
-1. [Context/Specifications](#Context/Specifications)
+1. [Context/Specifications](#Context---Specifications)
 2. [Fakes](#Machine-Fakes)
 
 # Context/Specifications
