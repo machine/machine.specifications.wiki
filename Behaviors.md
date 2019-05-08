@@ -24,7 +24,7 @@ class When_the_car_is_started
 {
     protected static Car Subject;
 
-    Establish = () =>
+    Establish context = () =>
         Subject = new Car();
 
     Because of = () =>
@@ -38,7 +38,7 @@ class When_the_motorcycle_is_started
 {
     protected static Motorcycle Subject;
 
-    Establish = () =>
+    Establish context = () =>
         Subject = new Motorcycle();
 
     Because of = () =>
