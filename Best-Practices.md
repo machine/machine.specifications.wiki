@@ -187,6 +187,7 @@ It should_be_true = () =>
 ```
 
 ### Fields should appear first in a class
+> Right:
 ```c#
 class When_using_a_car
 {
