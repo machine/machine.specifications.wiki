@@ -13,6 +13,7 @@
    1. [Do not use visibility modifiers](#Do-not-use-visibility-modifiers)
    2. [Put lambda expressions on new line](#Put-lambda-expressions-on-new-line)
    3. [Do not use braces for single-line lambdas](#Do-not-use-braces-for-single-line-lambdas)
+   4. [Fields should appear first in a class](#Fields-should-appear-first-in-a-class)
 
 # General advice
 ### Consider using `Subject` to enhance test output
@@ -183,4 +184,26 @@ It should_be_true = () =>
 {
     value.ShouldBeTrue();
 };
+```
+
+### Fields should appear first in a class
+```c#
+class When_using_a_car
+{
+    static bool value;
+
+    It should_be_true = () =>
+        value.ShouldBeTrue();
+}
+```
+
+> Wrong:
+```c#
+class When_using_a_car
+{
+    It should_be_true = () =>
+        value.ShouldBeTrue();
+
+    static bool value;
+}
 ```
