@@ -1,3 +1,8 @@
+# Contents
+[Fakes](#Machine-Fakes)
+
+# Machine Fakes
+
 ### Choose one flavor of mocks to use
 - [Machine.Fakes.Moq](https://www.nuget.org/packages/Machine.Fakes.Moq)
 - [Machine.Fakes.NSubstitute](https://www.nuget.org/packages/Machine.Fakes.NSubstitute)
