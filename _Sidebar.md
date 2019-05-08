@@ -10,5 +10,5 @@
  * [[ReSharper / Rider]]
 
 **Guidelines**
- * [[Inheritance]]
+ * [[Best Practices]]
  * [[Fakes Cheatsheet]]
