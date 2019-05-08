@@ -1,9 +1,18 @@
 # Contents
-1. [Delegate usage](#Delegate-usage)
-   1. [`It` should be a single line](It-should-be-a-single-line)
-   2. [Stick to `Arrange-Act-Assert` conventions](Stick-to-Arrange-Act-Assert-conventions)
-2. [Naming conventions](#Naming-conventions)
-3. [Formatting](#Formatting)
+1. [General advice](#General-advice)
+   1. [Consider using `Subject` to enhance test output](#Consider-using-Subject-to-enhance-test-output)
+   2. [Prefer nested context classes over inherited classes](#Prefer-nested-context-classes-over-inherited-classes)
+2. [Delegate usage](#Delegate-usage)
+   1. [`It` should be a single line statement](#It-should-be-a-single-line-statement)
+   2. [Stick to `Arrange-Act-Assert` conventions](#Stick-to-Arrange-Act-Assert-conventions)
+3. [Naming conventions](#Naming-conventions)
+   1. [Consider naming contexts and specs from a users' point-of-view](#Consider-naming-contexts-and-specs-from-a-users-point-of-view)
+   2. [Test classes should be `Snake_cased`](#Test-classes-should-be-Snake_cased)
+   3. [Fields in a context should be `snake_cased`](#Fields-in-a-context-should-be-snake_cased)
+4. [Formatting](#Formatting)
+   1. [Do not use visibility modifiers](#Do-not-use-visibility-modifiers)
+   2. [Put lambda expressions on new line](#Put-lambda-expressions-on-new-line)
+   3. [Do not use braces for single-line lambdas](#Do-not-use-braces-for-single-line-lambdas)
 
 # General advice
 ### Consider using `Subject` to enhance test output
