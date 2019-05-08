@@ -9,6 +9,8 @@
    1. [Consider naming contexts and specs from a users' point-of-view](#Consider-naming-contexts-and-specs-from-a-users-point-of-view)
    2. [Test classes should be `Snake_cased`](#Test-classes-should-be-Snake_cased)
    3. [Fields in a context should be `snake_cased`](#Fields-in-a-context-should-be-snake_cased)
+   4. [Behavior class names should be `PascalCase`](#Behavior-class-names-should-be-PascalCase)
+   5. [`Behaves_like` fields should be `snake_cased`](#Behaves_like-fields-should-be-snake_cased)
 4. [Formatting](#Formatting)
    1. [Do not use visibility modifiers](#Do-not-use-visibility-modifiers)
    2. [Put lambda expressions on new line](#Put-lambda-expressions-on-new-line)
@@ -131,6 +133,22 @@ class When_using_a_car
     static Car _car;
     static bool isStopped;
 }
+```
+
+### Behavior class names should be `PascalCase`
+> Right:
+```c#
+[Behaviors]
+public class AVehicleThatHasBeenStarted
+{
+    protected static IVehicle Subject;
+}
+```
+
+### `Behaves_like` fields should be `snake_cased`
+> Right:
+```c#
+Behaves_like<AVehicleThatHasBeenStarted> a_vehicle_that_has_been_started;
 ```
 
 # Formatting
