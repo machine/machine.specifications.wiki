@@ -113,7 +113,9 @@ class When_using_a_car
 
 > Wrong:
 ```c#
-class 
+class WhenUsingACar
+{
+}
 ```
 
 ### Fields in a context should be `snake_cased`
