@@ -11,6 +11,8 @@ The `Subject` attribute is the first part of a spec class. It describes the "con
 The class naming convention is to use `Sentence_snake_case` and to start with the word "When".
 
 ```csharp
+using Machine.Specifications;
+
 [Subject("Authentication")]                           // a description
 [Subject(typeof(SecurityService))]                    // the type under test
 [Subject(typeof(SecurityService), "Authentication")]  // or a combo!
@@ -24,6 +26,8 @@ The `Tags` attribute is used to organize your spec classes for inclusion or excl
 Tags can be used to [include or exclude certain contexts during a spec run, see [[Command-line]].
 
 ```csharp
+using Machine.Specifications;
+
 [Tags("RegressionTest")]  // this attribute supports any number of tags via a params string[] argument!
 [Subject(typeof(SecurityService), "Authentication")]
 class When_authenticating_a_user { ... }
@@ -34,6 +38,8 @@ class When_authenticating_a_user { ... }
 The `Establish` delegate is the "Arrange" part of the spec class. The `Establish` will only run *once*, so your assertions should not mutate any state.
 
 ```csharp
+using Machine.Specifications;
+
 [Subject("Authentication")]
 class When_authenticating_a_new_user
 {
@@ -54,6 +60,8 @@ Establish can be also used with inheritance and nested classes for even greater 
 The pair to Establish is `Cleanup`, which is also called *once* after all of the specs have been run.
 
 ```csharp
+using Machine.Specifications;
+
 [Subject("Authentication")]
 class When_authenticating_a_user
 {
@@ -72,6 +80,8 @@ class When_authenticating_a_user
 The `Because` delegate is the "Act" part of the spec class. It should be the single action for this context, the only part that mutates state, against which all of the assertions can be made. Most `Because` statements are only *one* line, which allows you to leave off the squiggly brackets!
 
 ```csharp
+using Machine.Specifications;
+
 [Subject("Authentication")]
 class When_authenticating_a_user
 {
@@ -92,6 +102,8 @@ If you have a multi-line `Because` statement, you probably need to identify whic
 The `It` delegate is the "Assert" part of the spec class. It may appear one or more times in your spec class. Each statement should contain a single assertion, so that the intent and failure reporting is crystal clear. Like `Because` statements, `It` statements are usually one-liners and do not need to have squiggly brackets.
 
 ```csharp
+using Machine.Specifications;
+
 [Subject("Authentication")]
 class When_authenticating_an_admin_user
 {
@@ -139,6 +151,8 @@ It should_have_a_unique_session_id = () =>
 When testing that exceptions are thrown from the "action" you should use a `Catch` statement. This prevents thrown exceptions from escaping the spec and failing the test run. You can inspect the exception's expected properties in your assertions.
 
 ```csharp
+using Machine.Specifications;
+
 [Subject("Authentication")]
 class When_authenticating_a_user_fails_due_to_bad_credentials
 {
