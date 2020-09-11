@@ -15,7 +15,7 @@ public class AVehicleThatHasBeenStarted
         Subject.IsEngineRunning.ShouldBeTrue();
 
     It should_be_idling = () =>
-        Subject.RevCount.ShouldBeBetween(0, 1000);
+        Subject.RevCount.ShouldBeGreaterThan(0);
 }
 ```
 
