@@ -40,7 +40,7 @@ Consider the following plain-text specification: `When driving a car and the car
 
 > Right:
 ```c#
-class when_driving_a_car
+class When_driving_a_car
 {
     Establish context = ... ;
 
@@ -103,7 +103,7 @@ Because of = () =>
 Tests should roughly follow language grammar and should read `with/when such a state, when something happens, it should be xyz`.
 > Right:
 ```c#
-class when_using_a_car
+class When_using_a_car
 {
     static bool is_stopped;
 
@@ -134,7 +134,7 @@ class Car_tests
 The test class should begin with a [conjunction](https://en.wikipedia.org/wiki/Conjunction_(grammar)#Conjunctions_of_time) such as `when`, and be `snake_cased`.
 > Right:
 ```c#
-class when_using_a_car
+class When_using_a_car
 {
 }
 ```
@@ -149,7 +149,7 @@ class WhenUsingACar
 ### Fields in a context should be `snake_cased`
 > Right:
 ```c#
-class when_using_a_car
+class When_using_a_car
 {
     static Car car;
     static bool is_stopped;
@@ -158,7 +158,7 @@ class when_using_a_car
 
 > Wrong:
 ```c#
-class when_using_a_car
+class When_using_a_car
 {
     static Car _car;
     static bool isStopped;
@@ -170,7 +170,7 @@ class when_using_a_car
 
 > Right:
 ```c#
-class when_using_a_car
+class When_using_a_car
 {
     static bool value;
 
@@ -181,7 +181,7 @@ class when_using_a_car
 
 > Wrong:
 ```c#
-public class when_using_a_car
+public class When_using_a_car
 {
     private static bool value;
 
@@ -215,7 +215,7 @@ It should_be_true = () =>
 ### Fields should appear first in a class
 > Right:
 ```c#
-class when_using_a_car
+class When_using_a_car
 {
     static bool value;
 
@@ -226,7 +226,7 @@ class when_using_a_car
 
 > Wrong:
 ```c#
-class when_using_a_car
+class When_using_a_car
 {
     It should_be_true = () =>
         value.ShouldBeTrue();
