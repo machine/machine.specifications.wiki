@@ -11,4 +11,5 @@
 
 **Guidelines**
  * [[Best Practices]]
+   * [[EditorConfig]]
  * [[Usage Cheatsheet]]
