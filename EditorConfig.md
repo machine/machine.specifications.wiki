@@ -26,7 +26,7 @@ dotnet_naming_symbols.specs_delegate.applicable_kinds = field
 dotnet_naming_symbols.specs_delegate.applicable_accessibilities = *
 
 dotnet_naming_symbols.specs_class.applicable_kinds = class
-dotnet_naming_symbols.specs_class.applicable_accessibilities = private
+dotnet_naming_symbols.specs_class.applicable_accessibilities = private, internal
 
 # Naming rules
 dotnet_naming_rule.static_field_should_be_snake_case.severity = error
