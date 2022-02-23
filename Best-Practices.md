@@ -55,7 +55,6 @@ class When_driving_a_car
 The `Behaviors` feature is only maintained for backwards compatibility, and usage is discouraged for the following reasons:
 - No strong typing between behavior subjects hides the fact that the wrong type may have been used
 - No compilation checking of the behavior subject
-- ReSharper has issues with behaviors and places duplicate gutter marks for tests
 
 # Delegate usage
 ### `It` should be a single line statement
