@@ -2,7 +2,7 @@
 1. [General advice](#General-advice)
    1. [Consider using `Subject` to enhance test output](#Consider-using-Subject-to-enhance-test-output)
    2. [Prefer nested context classes over inherited classes](#Prefer-nested-context-classes-over-inherited-classes)
-   3. [Behavior-usage-is-discouraged](#Behavior-usage-is-discouraged)
+   3. [Behavior usage is discouraged](#Behavior-usage-is-discouraged)
 2. [Delegate usage](#Delegate-usage)
    1. [`It` should be a single line statement](#It-should-be-a-single-line-statement)
    2. [`Because` should be a single line statement](#Because-should-be-a-single-line-statement)
