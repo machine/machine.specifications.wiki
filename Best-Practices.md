@@ -36,7 +36,7 @@ Using nested context classes is preferred to using base classes for the followin
 
 _However_, be warned that too much nesting of classes can also be confusing, so try to strike a balance. A good rule of thumb is to nest no more than 2 or 3 classes deep in your tests. 
 
-Consider the following plain-text specification: `When driving a car and the car moves forward and radio is on, upon reaching a traffic light, the car stops`. This statement could necessitate 3 nested classes and really stretches the limit of a sensible English grammar!
+Consider the following plain-text specification: `When driving a car and the car moves forward and radio is on, upon reaching a traffic light, the car stops`. This statement could necessitate 3 nested classes and really stretches the limit of sensible English grammar!
 
 > Right:
 ```c#
